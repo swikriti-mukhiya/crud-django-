@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Task: {{ task.title }} | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="task-detail" style="
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+        <div>
+            <h2 style="margin-bottom: 0.5rem; {% if task.completed %}text-decoration: line-through; color: var(--text-muted);{% endif %}">{{ task.title }}</h2>
+            <div style="font-size: 0.9rem; color: var(--text-muted);">
+                <span>Created: {{ task.created_at|date:"M d, Y H:i" }}</span>
+                <span style="margin: 0 0.5rem;">&bull;</span>
+                <span>Last Updated: {{ task.updated_at|date:"M d, Y H:i" }}</span>
+            </div>
+        </div>
+        <div>
+            {% if task.completed %}
+            <span style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; border: 1px solid rgba(16, 185, 129, 0.3);">Completed</span>
+            {% else %}
+            <span style="background: rgba(251, 191, 36, 0.2); color: #fbbf24; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; border: 1px solid rgba(251, 191, 36, 0.3);">Pending</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid var(--glass-border); line-height: 1.6;">
+        {% if task.description %}
+            {{ task.description|linebreaks }}
+        {% else %}
+            <em style="color: var(--text-muted);">No description provided for this task.</em>
+        {% endif %}
+    </div>
+
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit Task</a>
+        <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'task_list' %}" class="btn btn-outline" style="margin-left: auto;">Back to List</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Tasks | TaskFlow{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Your Tasks</h2>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">+ New Task</a>
+</div>
+
+<div class="task-list">
+    {% for task in tasks %}
+    <div class="task-card" style="
+        background: rgba(255,255,255,0.03); 
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;">
+        
+        <div class="task-info">
+            <h3 style="margin-bottom: 0.3rem; {% if task.completed %}text-decoration: line-through; color: var(--text-muted);{% endif %}">
+                <a href="{% url 'task_detail' task.pk %}" style="color: inherit; text-decoration: none;">{{ task.title }}</a>
+            </h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">
+                {% if task.completed %}
+                <span style="color: var(--success);">&#10003; Completed</span>
+                {% else %}
+                <span style="color: #fbbf24;">&CircleDot; Pending</span>
+                {% endif %}
+                &bull; Created {{ task.created_at|date:"M d, Y" }}
+            </span>
+        </div>
+        
+        <div class="task-actions" style="display: flex; gap: 0.5rem;">
+            <a href="{% url 'task_update' task.pk %}" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">Delete</a>
+        </div>
+    </div>
+    {% empty %}
+    <div style="text-align: center; padding: 3rem; color: var(--text-muted); background: rgba(0,0,0,0.2); border-radius: 16px; border: 1px dashed var(--glass-border);">
+        <p style="font-size: 1.1rem; margin-bottom: 1rem;">No tasks found.</p>
+        <a href="{% url 'task_create' %}" class="btn btn-primary">Create Your First Task</a>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .task-card:hover {
+        background: rgba(255,255,255,0.06) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        border-color: rgba(255,255,255,0.1) !important;
+    }
+</style>
+{% endblock %}

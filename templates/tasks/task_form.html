@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Edit Task{% else %}New Task{% endif %} | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="form-container" style="
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 2.5rem;
+    max-width: 600px;
+    margin: 0 auto;">
+    
+    <h2 style="margin-bottom: 2rem; text-align: center;">
+        {% if object %}Edit Task{% else %}Create New Task{% endif %}
+    </h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        {% for field in form %}
+        <div class="form-group" {% if field.name == 'completed' %}style="display: flex; align-items: center; justify-content: flex-start;"{% endif %}>
+            {% if field.name != 'completed' %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% endif %}
+            
+            {{ field }}
+            
+            {% if field.name == 'completed' %}
+                <label for="{{ field.id_for_label }}" style="margin-bottom: 0; margin-left: 0.5rem; cursor: pointer;">{{ field.label }}</label>
+            {% endif %}
+
+            {% if field.errors %}
+            <div style="color: var(--danger); font-size: 0.85rem; margin-top: 0.5rem;">
+                {{ field.errors }}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div style="display: flex; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border);">
+            <a href="{% url 'task_list' %}" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                {% if object %}Save Changes{% else %}Create Task{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

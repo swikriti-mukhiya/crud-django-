@@ -21,5 +21,5 @@ from django.views.generic import RedirectView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('tasks/', include('tasks.urls')),
-    path('', RedirectView.as_view(url='tasks/', permanent=False)),
+    path('', RedirectView.as_view(url='/tasks/', permanent=False)),
 ]
